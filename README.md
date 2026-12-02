@@ -20,7 +20,7 @@ gh auth login --scopes repo,workflow
 gh auth status
 ```
 
-1. Crea una carpeta llamada `support` con un archivo llamado `tickets.py`.
+4. Crea una carpeta llamada `support` con un archivo llamado `tickets.py`.
 
 ```python
 """Modelo mínimo de tickets, sin dependencias externas."""
@@ -42,9 +42,9 @@ class Ticket:
         self.closed = False  # Defecto intencional para el laboratorio 1
 ```
 
-1. Crea una carpeta llamada `tests` con un archivo llamado `test_tickets.py`.
+5. Crea una carpeta llamada `tests` con un archivo llamado `test_tickets.py`.
 
-1. Copia y pega el contenido del archivo `test_tickets.py`:
+6. Copia y pega el contenido del archivo `test_tickets.py`:
 
 ```python
 import unittest
@@ -63,7 +63,7 @@ class TicketTests(unittest.TestCase):
         self.assertTrue(ticket.closed)
 ```
 
-1. Ejecuta el siguiente comando en la terminal.
+7. Ejecuta el siguiente comando en la terminal.
 
 ```bash
 python -m unittest discover -v -s tests
@@ -71,7 +71,7 @@ python -m unittest discover -v -s tests
 
 Se ejecutarán las pruebas unitarias que acabas de agregar. La última prueba falla intencionalmente: `test_close`, mientras que las otras dos pasan. En Windows puede usarse `py -3` en lugar de `python`.
 
-1. Inicializa el repositorio en la carpeta actual, agregando los archivos y creando un commit mediante los siguientes comandos:
+8. Inicializa el repositorio en la carpeta actual, agregando los archivos y creando un commit mediante los siguientes comandos:
 
 ```bash
 git init -b main
@@ -79,7 +79,7 @@ git add .
 git commit -m 'Inicio GH-600'
 ```
 
-1. Por medio de los siguientes comandos, crea en tu cuenta de GitHub un repositorio privado con el contenido de la carpeta actual, también el remoto actual y sube los commits de la rama actual. También, habilita la pestaña de Issues.
+9. Por medio de los siguientes comandos, crea en tu cuenta de GitHub un repositorio privado con el contenido de la carpeta actual, también el remoto actual y sube los commits de la rama actual. También, habilita la pestaña de Issues.
 
 ```bash
 gh repo create gh600-clase2 --private --source=. --remote=origin --push
@@ -88,7 +88,7 @@ gh repo edit --enable-issues=true
 
 Si el nombre existe, elige otro. Configura `git config user.name` y `git config user.email` si Git lo solicita. 
 
-1. Prepara etiquetas y dos issues para el laboratorio 2:
+10. Prepara etiquetas y dos issues para el laboratorio 2:
 
 ```bash
 gh label create needs-info --color FBCA04 --force
@@ -99,13 +99,13 @@ gh issue create --title 'Ticket no se cierra' --body 'Crear Ticket, invocar clos
 gh issue create --title 'Exportar tickets' --body 'Solicito exportación CSV de los tickets.'
 ```
 
-1. Obtén el propietario y nombre del repositorio.
+11. Obtén el propietario y nombre del repositorio.
 
 ```bash
 gh repo view --json nameWithOwner --jq .nameWithOwner
 ```
 
-1. Guarda el nombre OWNER/REPO así como los números de issue. 
+12. Guarda el valor de OWNER/REPO así como los números de issue. 
 
 ## Secuencia de laboratorios
 
