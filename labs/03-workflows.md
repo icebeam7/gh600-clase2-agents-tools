@@ -19,7 +19,7 @@ Si ya está instalada, utiliza `gh extension upgrade gh-aw` para tener la últim
 
 1. Dentro de la carpeta `.github`, crea la carpeta `workflows` y dentro crea el archivo `triage.md`.
 
-1. Copia y pega el siguiente contenido. Guarda el archivo:
+2. Copia y pega el siguiente contenido. Guarda el archivo:
 
 ```text
 ---
@@ -48,37 +48,37 @@ Si el título no comienza con `[LAB3]`, no solicites ninguna escritura.
 Consulta el issue y las convenciones del repositorio. Elige una categoría: bug (defecto reproducible), enhancement (función nueva), question (consulta) o needs-info (datos insuficientes). Usa solo una etiqueta autorizada y un comentario breve con evidencia y próximo paso. No inventes datos. No cierres incidencias, no crees PR, no hagas push. Usa únicamente safe outputs para solicitar escrituras.
 ```
 
-1. Identifica el evento `issues.opened`, el motor (`engine`), el `timeout`, los permisos y la lista permitida. El agente analiza con lectura. Un job controlado procesa los safe outputs. El timeout no es una garantía de coste máximo.
+3. Identifica el evento `issues.opened`, el motor (`engine`), el `timeout`, los permisos y la lista permitida. El agente analiza con lectura. Un job controlado procesa los safe outputs. El timeout no es una garantía de coste máximo.
 
-1. Abre el repositorio `gh600-clase2` en el sitio de GitHub. 
+4. Abre el repositorio `gh600-clase2` en el sitio de GitHub. 
 
-1. Verifica que GitHub Actions esté habilitado (`Settings` (del repositorio) > `Actions` > `General` según políticas). No concedas permisos globales de escritura al agente.
+5. Verifica que GitHub Actions esté habilitado (`Settings` (del repositorio) > `Actions` > `General` según políticas). No concedas permisos globales de escritura al agente.
 
-1. Para el motor Copilot con cuenta personal, crea un fine-grained PAT en GitHub: `Settings` (desde tu perfil) > `Developer settings` > `Personal access tokens` > `Fine-grained tokens` > `Generate new token` y configura:
+6. Para el motor Copilot con cuenta personal, crea un fine-grained PAT en GitHub: `Settings` (desde tu perfil) > `Developer settings` > `Personal access tokens` > `Fine-grained tokens` > `Generate new token` y configura:
 
 - Acceso solo Al repositorio `gh600-clase2`
 - Permiso de cuenta `Copilot Requests: Read-only` (si está disponible). 
 
-1. Agrega el secreto de Actions sin escribirlo en el historial:
+7. Agrega el secreto de Actions sin escribirlo en el historial:
 
 ```bash
 gh secret set COPILOT_GITHUB_TOKEN
 ```
 
-1. Pega el token cuando lo solicite. 
+8. Pega el token cuando lo solicite. 
 
-1. Ejecuta los siguientes comandos para compilar la definición del workflow agéntico y generar los archivos de GitHub Actions correspondientes (el YAML y un archivo lock). Además, se listan los archivos de la carpeta para comprobar su generación. 
+9. Ejecuta los siguientes comandos para compilar la definición del workflow agéntico y generar los archivos de GitHub Actions correspondientes (el YAML y un archivo lock). Además, se listan los archivos de la carpeta para comprobar su generación. 
 
 ```bash
 gh aw compile
 ls .github/workflows/
 ```
 
-1. Comprueba que existe `triage.lock.yml`. 
+10. Comprueba que existe `triage.lock.yml`. 
 
-1. Revisa el YAML generado, en especial permisos por job y referencias a secretos. No edites el lock a mano. Si la compilación falla, usa `gh aw compile --help`, revisa la versión y la documentación de frontmatter. Nunca publiques un archivo inválido.
+11. Revisa el YAML generado, en especial permisos por job y referencias a secretos. No edites el lock a mano. Si la compilación falla, usa `gh aw compile --help`, revisa la versión y la documentación de frontmatter. Nunca publiques un archivo inválido.
 
-1. Prepara el commit, confirma los cambios locales y publica el commit en GitHub:
+12. Prepara el commit, confirma los cambios locales y publica el commit en GitHub:
 
 ```bash
 git add .github/workflows/
@@ -94,9 +94,9 @@ git push origin main
 gh issue create --title '[LAB3] Ticket sigue abierto' --body 'Con Python 3.11, crear Ticket("Demo"), invocar close(), se espera closed=True, observado False.'
 ```
 
-1. Anota el número y abre Actions. 
+2. Anota el número y abre Actions. 
 
-1. Selecciona la ejecución del workflow triage. También puedes usar `gh run list` y `gh run watch RUN_ID` sustituyendo RUN_ID. La ejecución suele tomar varios minutos.
+3. Selecciona la ejecución del workflow triage. También puedes usar `gh run list` y `gh run watch RUN_ID` sustituyendo RUN_ID. La ejecución suele tomar varios minutos.
 
 ## 4. Verificar 
 
