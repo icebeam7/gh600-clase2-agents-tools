@@ -6,7 +6,7 @@
 
 1. Crea la carpeta `.github` y dentro, el archivo `copilot-instructions.md`.
 
-1. Copia y pega el siguiente contenido. Guarda el archivo:
+2. Copia y pega el siguiente contenido. Guarda el archivo:
 
 ```text
 # Convenciones del repositorio
@@ -16,9 +16,9 @@ No modifiques pruebas para ocultar defectos. No leas secretos ni publiques cambi
 Distingue hechos observados de hipótesis. Cita archivos y funciones relevantes.
 ```
 
-1. Dentro de `.github`, crea otra carpeta llamada `instructions` y dentro, el archivo `python.instructions.md`.
+3. Dentro de `.github`, crea otra carpeta llamada `instructions` y dentro, el archivo `python.instructions.md`.
 
-1. Copia y pega el siguiente contenido. Guarda el archivo:
+4. Copia y pega el siguiente contenido. Guarda el archivo:
 
 ```text
 ---
@@ -27,9 +27,9 @@ applyTo: "**/*.py"
 Usa nombres descriptivos, anotaciones de tipos cuando aporten claridad y unittest. No agregues dependencias para resolver cambios simples.
 ```
 
-1. Abre Copilot Chat e inicia una conversación nueva. 
+5. Abre Copilot Chat e inicia una conversación nueva. 
 
-1. Selecciona Agent. Solicita lo siguiente: 
+6. Selecciona Agent. Solicita lo siguiente: 
 
 ```text
 Explica la estructura del repositorio y sus convenciones de desarrollo. No modifiques archivos.
@@ -43,7 +43,7 @@ Explica la estructura del repositorio y sus convenciones de desarrollo. No modif
 
 1. En la carpeta `.github`, crea la carpeta `agents` y dentro, el archivo `revisor.agent.md`.
 
-1. Copia y pega el siguiente contenido. Guarda el archivo:
+2. Copia y pega el siguiente contenido. Guarda el archivo:
 
 ```text
 ---
@@ -55,9 +55,9 @@ tools: ['read', 'search']
 Inspecciona código y pruebas. Presenta hallazgos con evidencia, severidad, corrección propuesta y prueba de regresión. No edites archivos, no ejecutes comandos ni publiques resultados en GitHub. Si falta evidencia, indícalo.
 ```
 
-1. En el selector de agentes del chat elige `Revisor de tickets` (recarga la ventana si no aparece).
+3. En el selector de agentes del chat elige `Revisor de tickets` (recarga la ventana si no aparece).
 
-1. Escribe el siguiente prompt en la ventana de Copilot Chat: 
+4. Escribe el siguiente prompt en la ventana de Copilot Chat: 
 
 ```text
 Revisa support/tickets.py y tests/test_tickets.py. Identifica el defecto, indica evidencia y sugiere una corrección sin editar.
@@ -69,7 +69,7 @@ Resultado esperado: `close` asigna `False`, propone `True`, no cambia archivos. 
 
 1. En la carpeta `.github`, crea la carpeta `skills`, dentro una carpeta llamada `issue-triage` y ahí crea el archivo `SKILL.md`.
 
-1. Copia y pega el siguiente contenido. Guarda el archivo:
+2. Copia y pega el siguiente contenido. Guarda el archivo:
 
 ```text
 ---
@@ -83,7 +83,7 @@ description: Clasifica incidencias de soporte como bug, enhancement, question o 
 4. Devuelve categoría, evidencia, información faltante y siguiente paso. No inventes resultados ni modifiques GitHub.
 ```
 
-1. En la ventana de Copilot Chat, cambia al agente general e inicia una nueva conversación. Escribe el siguiente prompt: 
+3. En la ventana de Copilot Chat, cambia al agente general e inicia una nueva conversación. Escribe el siguiente prompt: 
 
 ```text
 Usa la skill issue-triage para clasificar: al cerrar un ticket permanece abierto, se reproduce llamando close() y observando closed=False. No edites ni publiques nada.
