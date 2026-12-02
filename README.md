@@ -112,7 +112,6 @@ gh repo view --json nameWithOwner --jq .nameWithOwner
 1. [Personalizar agentes](labs/01-personalizacion.md)
 2. [GitHub MCP Server](labs/02-mcp.md)
 3. [Agentic Workflows](labs/03-workflows.md)
-4. [Guía docente y evaluación](labs/04-docente.md)
 
 ## Actividades
 
